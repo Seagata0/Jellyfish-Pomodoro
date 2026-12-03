@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submerged Bioluminescent 5-Jellyfish Pomodoro Aquarium</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="aquarium-canvas" aria-label="Submerged Bioluminescent 5-Jellyfish Pomodoro Aquarium"></canvas>
+
+  <!-- Slim auto-hiding top toolbar -->
+  <div id="top-toolbar" role="toolbar" aria-label="Aquarium and Pomodoro controls">
+    <div class="tb-group">
+      <button type="button" class="tb-btn active" id="btn-preset-25">25 / 5</button>
+      <button type="button" class="tb-btn" id="btn-preset-40">40 / 5</button>
+      <button type="button" class="tb-btn" id="btn-reset">Reset</button>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <div class="tb-group">
+      <label class="tb-slider-label">
+        Pulse Speed
+        <input type="range" class="tb-slider" id="slider-pulse" min="0.5" max="2.0" step="0.05" value="1.0" />
+        <span class="val" id="val-pulse">1.00</span>
+      </label>
+      <label class="tb-slider-label">
+        Water Drag
+        <input type="range" class="tb-slider" id="slider-drag" min="0.02" max="0.08" step="0.005" value="0.04" />
+        <span class="val" id="val-drag">0.040</span>
+      </label>
+    </div>
+
+    <div class="tb-divider"></div>
+
+    <label class="tb-checkbox-label">
+      <input type="checkbox" id="chk-debug" />
+      Debug Overlay
+    </label>
+  </div>
+
+  <!-- Submerged borderless floating 7-segment LED Pomodoro clock -->
+  <div id="clock-floating" role="timer" aria-live="off">
+    <button type="button" id="clock-mode-label" title="Click to switch Work / Rest mode">WORK</button>
+    <svg id="led-display" viewBox="0 0 244 64" aria-label="Pomodoro timer digits"></svg>
+  </div>
+
+  <!-- Separate translucent Start / Pause pill button spaced cleanly below the digits -->
+  <button type="button" id="clock-toggle-btn">Start</button>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

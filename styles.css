@@ -1,0 +1,258 @@
+:root {
+  /* Synced automatically from `const THEME` at the top of app.js. */
+  --led-core: #FF2A42;
+  --led-glow: rgba(255, 30, 58, 0.52);
+  --led-off: rgba(130, 165, 225, 0.05);
+  --btn-bg: rgba(10, 16, 36, 0.28);
+  --btn-border: rgba(255, 110, 136, 0.28);
+  --btn-hover-bg: rgba(255, 58, 92, 0.14);
+  --btn-hover-border: rgba(255, 120, 146, 0.56);
+  --btn-text: #FFD5DC;
+  --toolbar-bg: rgba(8, 12, 28, 0.72);
+  --toolbar-border: rgba(130, 165, 225, 0.24);
+  --toolbar-text: #D6E6FF;
+  --toolbar-muted: #8AA6D6;
+  --accent-ice: #8BE2FF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #090C20;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--toolbar-text);
+}
+
+#aquarium-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+/* =====================================================================
+   SLIM AUTO-HIDING TOP TOOLBAR (fades after 2.0 s of mouse inactivity)
+   ===================================================================== */
+#top-toolbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--toolbar-bg);
+  border: 1px solid var(--toolbar-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+  white-space: nowrap;
+}
+
+#top-toolbar.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-divider {
+  width: 1px;
+  height: 15px;
+  background: rgba(130, 165, 225, 0.22);
+}
+
+.tb-btn {
+  appearance: none;
+  border: 1px solid rgba(130, 165, 225, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--toolbar-text);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.tb-btn:hover {
+  background: rgba(130, 165, 225, 0.16);
+  border-color: rgba(168, 212, 255, 0.48);
+}
+
+.tb-btn.active {
+  background: rgba(139, 226, 255, 0.14);
+  border-color: rgba(139, 226, 255, 0.52);
+  color: #ECF9FF;
+}
+
+.tb-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--toolbar-muted);
+}
+
+.tb-slider-label span.val {
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--toolbar-text);
+}
+
+.tb-slider {
+  width: 76px;
+  accent-color: var(--accent-ice);
+  cursor: pointer;
+}
+
+.tb-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--toolbar-muted);
+  cursor: pointer;
+}
+
+.tb-checkbox-label input {
+  accent-color: var(--accent-ice);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* =====================================================================
+   SUBMERGED FLOATING LED CLOCK (NO BOX, NO BORDER)
+   Centered at (W / 2, H / 2 - 16), matching tight SDF (256 x 84 px).
+   ===================================================================== */
+#clock-floating {
+  position: fixed;
+  left: 50%;
+  top: calc(50% - 16px);
+  transform: translate(-50%, -50%);
+  width: 256px;
+  height: 84px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+#clock-mode-label {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 1px 8px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--led-core);
+  opacity: 0.88;
+  filter: drop-shadow(0 0 6px var(--led-glow));
+  cursor: pointer;
+  pointer-events: auto;
+  line-height: 1.1;
+  transition: opacity 0.2s ease, color 0.3s ease;
+}
+
+#clock-mode-label:hover {
+  opacity: 1;
+}
+
+#led-display {
+  width: 244px;
+  height: 64px;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.led-seg {
+  fill: var(--led-off);
+  transition: fill 0.14s ease;
+}
+
+.led-seg.on {
+  fill: var(--led-core);
+  filter: drop-shadow(0 0 6px var(--led-glow)) drop-shadow(0 0 14px var(--led-glow));
+}
+
+.led-dot {
+  fill: var(--led-core);
+  filter: drop-shadow(0 0 6px var(--led-glow));
+  transition: opacity 0.22s ease, fill 0.2s ease;
+}
+
+.led-dot.dim {
+  opacity: 0.30;
+}
+
+/* =====================================================================
+   SEPARATE SLEEK TRANSLUCENT START / PAUSE PILL BUTTON BELOW CLOCK
+   Centered at (W / 2, H / 2 + 64), leaving a clean ~34 px open gap.
+   ===================================================================== */
+#clock-toggle-btn {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 64px);
+  transform: translate(-50%, -50%);
+  z-index: 22;
+  appearance: none;
+  min-width: 110px;
+  height: 28px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--btn-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px var(--led-glow);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.25s ease, transform 0.12s ease;
+}
+
+#clock-toggle-btn:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+  color: #FFFFFF;
+}
+
+#clock-toggle-btn:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
